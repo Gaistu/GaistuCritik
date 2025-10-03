@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gaistu.github.io/GaistuCritik/sitemap.xml

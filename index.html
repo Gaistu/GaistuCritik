@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GaistuCritik — Jeux • Films • Séries</title>
+  <meta name="description" content="Critiques rapides et claires de jeux vidéo, films et séries, avec recherche Google.">
+  <link rel="canonical" href="https://gaistu.github.io/GaistuCritik/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="CritikHub — Jeux • Films • Séries">
+  <meta property="og:description" content="Critiques rapides et claires de jeux vidéo, films et séries.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gaistu.github.io/GaistuCritik/">
+  <meta property="og:image" content="https://gaistu.github.io/GaistuCritik/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon / PWA light -->
+  <link rel="icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- JSON-LD (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"GaistuCritik",
+    "url":"https://gaistu.github.io/GaistuCritik/",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://www.google.com/search?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <div class="logo">C</div>
+          <div>
+            <div class="brand-title">GaistuCritik</div>
+            <div class="brand-sub">Jeux vidéo • Films • Séries</div>
+          </div>
+        </div>
+        <div class="row head-controls">
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-cat="all">Tout</button>
+            <button class="tab" data-cat="game">Jeux vidéo</button>
+            <button class="tab" data-cat="movie">Films</button>
+            <button class="tab" data-cat="series">Séries</button>
+          </div>
+          <div class="searchbar">
+            <input id="q" type="search" placeholder="Rechercher un titre, un tag…" />
+            <select id="sort">
+              <option value="date_desc">Plus récents</option>
+              <option value="date_asc">Plus anciens</option>
+              <option value="rating_desc">Meilleure note</option>
+              <option value="rating_asc">Moindre note</option>
+            </select>
+          </div>
+          <button id="darkToggle" class="toggle" title="Mode sombre/clair">🌙</button>
+          <button id="openAdd" class="toggle" title="Ajouter une critique">＋</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <footer class="wrap">
+    <div>© <span id="year"></span> CritikHub — Fait avec ❤️</div>
+    <div class="hint">Astuce : “Google” ouvre une recherche sur le titre.</div>
+  </footer>
+
+  <!-- Modal Critique -->
+  <dialog id="dialogReview">
+    <div class="modal">
+      <header class="row space">
+        <div class="title" id="modalTitle"></div>
+        <button class="close" id="closeDialog">Fermer</button>
+      </header>
+      <div class="chips" id="modalChips"></div>
+      <div class="meta">
+        <div class="stars" id="modalStars" title=""></div>
+        <div id="modalDate" class="muted"></div>
+      </div>
+      <div class="content" id="modalContent"></div>
+
+      <hr class="sep" />
+      <!-- Notation lecteurs -->
+      <section>
+        <div class="row space">
+          <strong>Ta note :</strong>
+          <div class="reader-stars" id="readerStars" aria-label="Note lecteur sur 5"></div>
+        </div>
+        <div class="muted" id="readerInfo"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Modal Ajout -->
+  <dialog id="dialogAdd">
+    <div class="modal">
+      <header class="row space">
+        <div class="title">Ajouter une critique (local)</div>
+        <button class="close" id="closeAdd">Fermer</button>
+      </header>
+      <form id="addForm" class="form">
+        <label>Type
+          <select name="type" required>
+            <option value="game">Jeu vidéo</option>
+            <option value="movie">Film</option>
+            <option value="series">Série</option>
+          </select>
+        </label>
+        <label>Titre <input type="text" name="title" required /></label>
+        <label>Image (URL) <input type="url" name="cover" placeholder="https://…" required /></label>
+        <label>Tags (séparés par des virgules) <input type="text" name="tags" placeholder="Action, RPG" /></label>
+        <label>Note critique (0-10) <input type="number" step="0.1" min="0" max="10" name="rating" required /></label>
+        <label>Date <input type="date" name="date" required /></label>
+        <label>Extrait <textarea name="excerpt" rows="2" required></textarea></label>
+        <label>Critique complète <textarea name="body" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Ajouter</button>
+      </form>
+      <p class="muted">Ces ajouts sont stockés en <strong>localStorage</strong> côté navigateur.</p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
